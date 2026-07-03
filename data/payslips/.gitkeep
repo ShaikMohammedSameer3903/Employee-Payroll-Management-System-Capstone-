@@ -1,0 +1,2 @@
+# This directory stores generated payslip files.
+# File naming convention: payslip_<ID>_<yyyy-MM-dd>.txt
