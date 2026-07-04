@@ -13,24 +13,24 @@
     <!-- CSS Styles -->
     <style>
         :root {
-            --bg-primary: #060813;
-            --bg-secondary: #0b0f19;
-            --bg-card: #111827;
-            --bg-card-hover: #1e293b;
-            --accent-gold: #fbbf24;
+            --bg-primary: #0b0f19;
+            --bg-secondary: linear-gradient(135deg, #060913 0%, #0f172a 100%);
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-hover: rgba(30, 41, 59, 0.95);
+            --accent-gold: #f59e0b;
             --accent-blue: #38bdf8;
-            --accent-indigo: #6366f1;
-            --accent-emerald: #10b981;
-            --accent-rose: #f43f5e;
+            --accent-indigo: #818cf8;
+            --accent-emerald: #34d399;
+            --accent-rose: #f87171;
             
             --member1-color: #06b6d4;
-            --member2-color: #a855f7;
-            --member3-color: #f97316;
+            --member2-color: #a78bfa;
+            --member3-color: #fb923c;
             
-            --text-primary: #f8fafc;
+            --text-primary: #ffffff;
             --text-secondary: #94a3b8;
-            --border-color: #1e293b;
-            --transition-speed: 0.4s;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --transition-speed: 0.15s;
         }
 
         * {
@@ -45,29 +45,17 @@
             color: var(--text-primary);
             overflow: hidden;
             height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* ── Presentation Container ────────────────────────────────────────── */
-        .presentation-container {
-            flex: 1;
-            position: relative;
+            width: 100vw;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
         }
 
-        /* ── Slide Frame (16:9 Aspect Ratio) ─────────────────────────────── */
+        /* ── Slide Frame (PowerPoint Style Layout) ───────────────── */
         .slide-frame {
-            width: 100%;
-            max-width: 1280px;
-            aspect-ratio: 16 / 9;
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            box-shadow: 0 25px 70px rgba(0,0,0,0.85), 0 0 50px rgba(99, 102, 241, 0.08);
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-secondary);
             position: relative;
             overflow: hidden;
             display: flex;
@@ -78,6 +66,8 @@
         .slide-deck {
             flex: 1;
             position: relative;
+            width: 100%;
+            height: 100%;
         }
 
         .slide {
@@ -87,25 +77,19 @@
             width: 100%;
             height: 100%;
             opacity: 0;
-            transform: scale(0.96) translateY(20px);
-            transition: opacity var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1), 
-                        transform var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity var(--transition-speed) ease-in-out;
             pointer-events: none;
             display: flex;
             flex-direction: column;
-            padding: 40px 60px;
+            padding: 60px 100px 90px 100px;
             justify-content: space-between;
+            background: var(--bg-secondary);
         }
 
         .slide.active {
             opacity: 1;
-            transform: scale(1) translateY(0);
             pointer-events: auto;
             z-index: 10;
-        }
-
-        .slide.prev {
-            transform: scale(0.96) translateY(-20px);
         }
 
         /* ── Slide Header ────────────────────────────────────────────────── */
@@ -113,32 +97,30 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.08);
             padding-bottom: 18px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .slide-title-wrapper {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 18px;
         }
 
         .slide-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 2.2rem;
+            font-size: 2.6rem;
             font-weight: 700;
-            background: linear-gradient(to right, #ffffff, #94a3b8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #ffffff;
             letter-spacing: -0.5px;
         }
 
         .member-badge {
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
-            padding: 4px 12px;
+            padding: 5px 14px;
             border-radius: 30px;
             letter-spacing: 0.5px;
             display: inline-block;
@@ -147,23 +129,23 @@
         .badge-m1 {
             background-color: rgba(6, 182, 212, 0.1);
             color: var(--member1-color);
-            border: 1px solid rgba(6, 182, 212, 0.2);
+            border: 1px solid rgba(6, 182, 212, 0.3);
         }
 
         .badge-m2 {
-            background-color: rgba(168, 85, 247, 0.1);
+            background-color: rgba(167, 139, 250, 0.1);
             color: var(--member2-color);
-            border: 1px solid rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(167, 139, 250, 0.3);
         }
 
         .badge-m3 {
-            background-color: rgba(249, 115, 22, 0.1);
+            background-color: rgba(251, 146, 60, 0.1);
             color: var(--member3-color);
-            border: 1px solid rgba(249, 115, 22, 0.2);
+            border: 1px solid rgba(251, 146, 60, 0.3);
         }
 
         .slide-category {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 3px;
             color: var(--accent-indigo);
@@ -175,60 +157,61 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            font-size: 1.05rem;
-            line-height: 1.6;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
         }
 
         /* ── Layout Framework ────────────────────────────────────────────── */
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
+            gap: 40px;
             align-items: center;
         }
 
         .grid-3 {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 24px;
+            gap: 30px;
         }
 
         .grid-4 {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+            gap: 24px;
         }
 
         .card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 24px;
+            border-radius: 16px;
+            padding: 28px;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
         }
 
         .card:hover {
-            border-color: rgba(99, 102, 241, 0.4);
+            border-color: rgba(56, 189, 248, 0.4);
             transform: translateY(-4px);
             background-color: var(--bg-card-hover);
-            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.1);
+            box-shadow: 0 15px 30px rgba(56, 189, 248, 0.1);
         }
 
         .card-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.25rem;
+            font-size: 1.4rem;
             font-weight: 600;
             color: var(--accent-gold);
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .card p {
             color: var(--text-secondary);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
 
         ul {
@@ -236,11 +219,11 @@
         }
 
         li {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             position: relative;
-            padding-left: 24px;
-            font-size: 0.95rem;
-            color: #e2e8f0;
+            padding-left: 28px;
+            font-size: 1rem;
+            color: var(--text-primary);
         }
 
         li::before {
@@ -265,22 +248,24 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.9rem;
-            background-color: rgba(17, 24, 39, 0.6);
-            border-radius: 12px;
+            font-size: 0.95rem;
+            background-color: rgba(15, 23, 42, 0.6);
+            border-radius: 14px;
             overflow: hidden;
             border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         }
 
         th, td {
-            padding: 12px 16px;
+            padding: 14px 20px;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
         }
 
         th {
-            background-color: rgba(99, 102, 241, 0.1);
-            color: var(--text-primary);
+            background-color: rgba(129, 140, 248, 0.12);
+            color: var(--accent-blue);
             font-family: 'Outfit', sans-serif;
             font-weight: 600;
             border-bottom: 2px solid var(--border-color);
@@ -291,41 +276,55 @@
         }
 
         tr:hover td {
-            background-color: rgba(255,255,255,0.02);
+            background-color: rgba(255, 255, 255, 0.02);
         }
 
         /* ── Code Blocks & Diagrams ──────────────────────────────────────── */
         pre {
             font-family: 'Fira Code', monospace;
-            background-color: #05070f;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 16px;
-            font-size: 0.85rem;
+            background-color: #0b0f19;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 0.9rem;
             overflow-x: auto;
-            color: #f1f5f9;
-            line-height: 1.45;
+            color: #cbd5e1;
+            line-height: 1.5;
         }
 
         code {
             font-family: 'Fira Code', monospace;
-            background-color: rgba(99, 102, 241, 0.1);
+            background-color: rgba(56, 189, 248, 0.1);
             color: var(--accent-blue);
             padding: 2px 6px;
             border-radius: 4px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
         }
 
-        /* ── Navigation bar ─────────────────────────────────────────────── */
+        /* ── Floating Controls Bar (MacOS Dock Style) ─────────────────────── */
         .controls-bar {
-            height: 60px;
-            background-color: var(--bg-secondary);
-            border-top: 1px solid var(--border-color);
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 52px;
+            background-color: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 30px;
+            padding: 0 24px;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             z-index: 100;
+            transition: all 0.3s;
+        }
+
+        .controls-bar:hover {
+            background-color: rgba(15, 23, 42, 0.95);
+            border-color: rgba(56, 189, 248, 0.3);
         }
 
         .left-controls {
@@ -335,11 +334,11 @@
         }
 
         .nav-btn {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 8px 18px;
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 20px;
             cursor: pointer;
             font-size: 0.85rem;
             font-weight: 600;
@@ -349,7 +348,8 @@
         .nav-btn:hover:not(:disabled) {
             background-color: var(--accent-indigo);
             border-color: var(--accent-indigo);
-            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(129, 140, 248, 0.3);
         }
 
         .nav-btn:disabled {
@@ -360,7 +360,7 @@
         .slide-counter {
             font-size: 0.85rem;
             color: var(--text-secondary);
-            font-weight: 500;
+            font-weight: 600;
             font-family: 'Fira Code', monospace;
         }
 
@@ -371,12 +371,12 @@
         }
 
         .slide-select {
-            background-color: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 0.85rem;
+            background-color: #0b0f19;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
             outline: none;
             cursor: pointer;
             font-family: 'Outfit', sans-serif;
@@ -395,47 +395,50 @@
         }
 
         .toggle-notes-btn {
-            background-color: rgba(251, 191, 36, 0.08);
+            background-color: rgba(245, 158, 11, 0.08);
             border: 1px solid var(--accent-gold);
             color: var(--accent-gold);
         }
 
         .toggle-notes-btn:hover {
             background-color: var(--accent-gold);
-            color: var(--bg-primary);
-            box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+            color: #000000;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
         }
 
-        /* ── Speaker Notes Panel ────────────────────────────────────────── */
+        /* ── Overlay Speaker Notes Panel ────────────────────────────────── */
         .notes-drawer {
-            width: 100%;
-            max-width: 1280px;
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-top: none;
-            border-radius: 0 0 20px 20px;
-            padding: 20px 30px;
-            margin: -20px auto 20px auto;
-            max-height: 250px;
+            position: absolute;
+            bottom: -350px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px 20px 0 0;
+            padding: 24px 35px;
+            max-height: 220px;
             overflow-y: auto;
-            display: none;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-            z-index: 1000;
+            box-shadow: 0 -15px 45px rgba(0, 0, 0, 0.4);
+            transition: bottom 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 500;
         }
 
         .notes-drawer.open {
-            display: block;
+            bottom: 0;
         }
 
         .notes-grid {
             display: grid;
-            grid-template-columns: 200px 1fr;
-            gap: 24px;
+            grid-template-columns: 220px 1fr;
+            gap: 28px;
         }
 
         .notes-sidebar {
-            border-right: 1px solid var(--border-color);
-            padding-right: 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding-right: 24px;
             font-size: 0.85rem;
         }
 
@@ -446,7 +449,7 @@
         .notes-body {
             font-size: 0.95rem;
             line-height: 1.6;
-            color: #cbd5e1;
+            color: var(--text-secondary);
         }
 
         .notes-title {
@@ -468,9 +471,9 @@
 
         .title-banner {
             font-family: 'Outfit', sans-serif;
-            font-size: 3.4rem;
+            font-size: 3.6rem;
             font-weight: 800;
-            background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+            background: linear-gradient(135deg, #ffffff 40%, var(--accent-gold) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 10px;
@@ -479,9 +482,9 @@
         }
 
         .subtitle {
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             color: var(--accent-blue);
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             font-weight: 500;
             font-family: 'Outfit', sans-serif;
         }
@@ -489,8 +492,8 @@
         .team-grid {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 20px;
-            max-width: 900px;
+            gap: 24px;
+            max-width: 950px;
             width: 100%;
             margin-top: 15px;
         }
@@ -498,20 +501,23 @@
         .member-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
+            border-radius: 14px;
+            padding: 24px;
             text-align: left;
             transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
         .member-card:hover {
             transform: scale(1.03);
             background-color: var(--bg-card-hover);
+            border-color: rgba(56, 189, 248, 0.2);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.2);
         }
 
         .member-card-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 700;
             margin-bottom: 6px;
             letter-spacing: 0.5px;
@@ -524,7 +530,7 @@
             align-items: center;
             font-size: 0.75rem;
             color: var(--text-secondary);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
             padding-top: 16px;
         }
 
@@ -564,23 +570,24 @@
         .timeline-step {
             position: relative;
             z-index: 2;
-            background-color: var(--bg-card);
-            border: 2px solid var(--border-color);
+            background-color: #0f172a;
+            border: 2px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
-            padding: 12px;
-            width: 180px;
+            padding: 14px;
+            width: 190px;
             text-align: center;
             transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
         .timeline-step:hover {
             border-color: var(--accent-indigo);
             transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(99,102,241,0.25);
+            box-shadow: 0 10px 20px rgba(129,140,248,0.15);
         }
 
         .step-num {
-            background-color: rgba(99,102,241,0.15);
+            background-color: rgba(129,140,248,0.1);
             color: var(--accent-blue);
             width: 28px;
             height: 28px;
@@ -589,20 +596,21 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 8px auto;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            border: 1px solid rgba(99,102,241,0.3);
+            border: 1px solid rgba(56, 189, 248, 0.2);
         }
 
         .step-title {
             font-family: 'Outfit', sans-serif;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             margin-bottom: 4px;
+            color: #ffffff;
         }
 
         .step-desc {
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             color: var(--text-secondary);
         }
 
@@ -624,25 +632,26 @@
         }
 
         .flow-box {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
+            background-color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             padding: 14px 20px;
             min-width: 150px;
             text-align: center;
             font-size: 0.85rem;
             transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
         .flow-box:hover {
             border-color: var(--accent-blue);
             transform: scale(1.02);
-            box-shadow: 0 4px 15px rgba(56,189,248,0.2);
+            box-shadow: 0 4px 15px rgba(56,189,248,0.15);
         }
 
         .flow-box.highlight {
             border-color: var(--accent-indigo);
-            background: linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(17,24,39,0.8) 100%);
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.08) 0%, #0f172a 100%);
         }
 
         .flow-arrow-horizontal {
@@ -662,8 +671,8 @@
         .dir-tree {
             font-family: 'Fira Code', monospace;
             font-size: 0.8rem;
-            background-color: #05070f;
-            border: 1px solid var(--border-color);
+            background-color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             padding: 20px;
             color: #cbd5e1;
@@ -684,8 +693,8 @@
             top: -2px;
             bottom: 50%;
             width: 10px;
-            border-left: 1px dashed var(--border-color);
-            border-bottom: 1px dashed var(--border-color);
+            border-left: 1px dashed rgba(255, 255, 255, 0.15);
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
         }
 
         .tree-folder {
@@ -707,29 +716,29 @@
         }
 
         .uml-class-box {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
+            background-color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 8px;
             width: 220px;
             font-size: 0.75rem;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
             overflow: hidden;
             transition: all 0.3s;
         }
 
         .uml-class-box:hover {
             border-color: var(--accent-indigo);
-            box-shadow: 0 4px 20px rgba(99,102,241,0.25);
+            box-shadow: 0 4px 20px rgba(129,140,248,0.2);
         }
 
         .uml-header {
-            background-color: rgba(99,102,241,0.15);
+            background-color: rgba(129, 140, 248, 0.15);
             padding: 8px 12px;
             font-weight: 700;
             text-align: center;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             font-family: 'Outfit', sans-serif;
-            color: #fff;
+            color: #ffffff;
         }
 
         .uml-header.abstract {
@@ -738,9 +747,10 @@
 
         .uml-section {
             padding: 8px 12px;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             font-family: 'Fira Code', monospace;
             text-align: left;
+            color: var(--text-secondary);
         }
 
         .uml-section:last-child {
@@ -756,8 +766,8 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-            background-color: #05070f;
-            border: 1px solid var(--border-color);
+            background-color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
             padding: 20px;
             font-size: 0.75rem;
@@ -767,13 +777,13 @@
             display: flex;
             justify-content: space-around;
             width: 100%;
-            border-bottom: 1px dashed var(--border-color);
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
             padding-bottom: 10px;
             margin-bottom: 10px;
         }
 
         .seq-actor {
-            background-color: rgba(56,189,248,0.1);
+            background-color: rgba(56, 189, 248, 0.1);
             border: 1px solid var(--accent-blue);
             color: var(--accent-blue);
             padding: 6px 14px;
@@ -786,7 +796,7 @@
             align-items: center;
             justify-content: space-between;
             padding: 6px 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
         }
 
         .seq-msg-text {
@@ -801,9 +811,9 @@
 
         /* Metric Highlights */
         .metric-value {
-            font-size: 2.5rem;
+            font-size: 3rem;
             font-weight: 800;
-            color: var(--accent-blue);
+            color: var(--accent-gold);
             font-family: 'Outfit', sans-serif;
             line-height: 1.1;
             margin-bottom: 5px;
@@ -821,7 +831,7 @@
             font-family: 'Outfit', sans-serif;
             color: #ffffff;
             margin-bottom: 15px;
-            font-size: 1.4rem;
+            font-size: 1.55rem;
             font-weight: 600;
         }
     </style>
@@ -834,32 +844,35 @@
                 
                 <!-- SLIDE 1: Title -->
                 <div class="slide active title-slide">
+                    <div style="margin-bottom: 15px;">
+                        <img src="./image.png" alt="KL University Logo" style="height: 90px; object-fit: contain; filter: drop-shadow(0px 3px 6px rgba(255,255,255,0.05));">
+                    </div>
                     <div style="margin-bottom: 10px;">
                         <span class="member-badge badge-m1" style="font-size: 0.8rem; padding: 4px 16px;">Capstone Project – CP-1</span>
                     </div>
-                    <div class="title-banner" style="font-size: 3rem;">EMPLOYEE PAYROLL SYSTEM</div>
-                    <div class="subtitle" style="margin-bottom: 25px; font-size: 1.1rem; color: var(--accent-blue);">
+                    <div class="title-banner">EMPLOYEE PAYROLL SYSTEM</div>
+                    <div class="subtitle" style="margin-bottom: 25px; font-size: 1.25rem; color: var(--accent-blue);">
                         Department of Computer Science and Engineering (CSE) &bull; KL University<br>
-                        <span style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 400;">Academic Year: 2026–2027</span>
+                        <span style="font-size: 0.95rem; color: var(--text-secondary); font-weight: 500;">Academic Year: 2026–2027</span>
                     </div>
                     
                     <div class="team-grid" style="margin-bottom: 20px;">
                         <div class="member-card" style="border-top: 3px solid var(--member1-color);">
                             <div class="member-card-title" style="color: var(--member1-color); font-size: 1.1rem;">Shaik Mohammed Sameer</div>
                             <div style="font-size: 0.8rem; color: var(--text-secondary); font-family: 'Fira Code', monospace; margin-bottom: 5px;">ID: 2300030621</div>
-                            <div style="font-size: 0.85rem; color: #fff; font-weight: 600;">System Intro & Analysis</div>
+                            <div style="font-size: 0.85rem; color: var(--text-primary); font-weight: 600;">System Intro & Analysis</div>
                             <div style="font-size: 0.7rem; color: var(--text-secondary); margin-top:5px; font-family: 'Fira Code', monospace;">Main.java CLI Loop</div>
                         </div>
                         <div class="member-card" style="border-top: 3px solid var(--member2-color);">
                             <div class="member-card-title" style="color: var(--member2-color); font-size: 1.1rem;">K.P.N.R. Saketh</div>
                             <div style="font-size: 0.8rem; color: var(--text-secondary); font-family: 'Fira Code', monospace; margin-bottom: 5px;">ID: 2300032408</div>
-                            <div style="font-size: 0.85rem; color: #fff; font-weight: 600;">Architecture & UML Design</div>
+                            <div style="font-size: 0.85rem; color: var(--text-primary); font-weight: 600;">Architecture & UML Design</div>
                             <div style="font-size: 0.7rem; color: var(--text-secondary); margin-top:5px; font-family: 'Fira Code', monospace;">OOP Entities & Services</div>
                         </div>
                         <div class="member-card" style="border-top: 3px solid var(--member3-color);">
                             <div class="member-card-title" style="color: var(--member3-color); font-size: 1.1rem;">Yenumula Aashish</div>
                             <div style="font-size: 0.8rem; color: var(--text-secondary); font-family: 'Fira Code', monospace; margin-bottom: 5px;">ID: 2300031128</div>
-                            <div style="font-size: 0.85rem; color: #fff; font-weight: 600;">Business Rules & Demo</div>
+                            <div style="font-size: 0.85rem; color: var(--text-primary); font-weight: 600;">Business Rules & Demo</div>
                             <div style="font-size: 0.7rem; color: var(--text-secondary); margin-top:5px; font-family: 'Fira Code', monospace;">Calculators & NIO Files</div>
                         </div>
                     </div>
@@ -875,7 +888,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Agenda & Presentation Flow</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Overview</span>
                     </div>
@@ -905,14 +918,14 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Problem Statement</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Analysis</span>
                     </div>
                     <div class="slide-body">
                         <div class="grid-2">
                             <div class="card" style="border-left: 3px solid var(--accent-rose);">
-                                <div class="card-title" style="color: var(--accent-rose);">spreadsheet Vulnerabilities</div>
+                                <div class="card-title" style="color: var(--accent-rose); font-size: 1.3rem;">Spreadsheet Vulnerabilities</div>
                                 <ul style="margin-top: 5px;">
                                     <li class="cross"><strong>Math Errors</strong>: Hardcoded cell formulas easily overridden by manual typings.</li>
                                     <li class="cross"><strong>No Boundaries</strong>: Accepts negative pay rates or empty names without warning.</li>
@@ -920,19 +933,16 @@
                                     <li class="cross"><strong>Data Isolation</strong>: Disjointed files lead to redundancy and mapping issues.</li>
                                 </ul>
                             </div>
-                            <div>
-                                <h3 style="font-size: 1.2rem; color: var(--accent-gold);">Business Impact of Manual Payroll</h3>
-                                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 15px;">
-                                    Manual data handling slows down HR, causes employee payment delays, and creates massive tax calculation errors.
-                                </p>
-                                <div style="display: flex; gap: 20px;">
+                            <div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <img src="./payroll_io_flow.png" alt="Payroll IO Flow Diagram" style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                                <div style="display: flex; gap: 30px; margin-top: 15px;">
                                     <div>
-                                        <div class="metric-value">92%</div>
-                                        <div class="metric-label">Spreadsheets contain errors</div>
+                                        <div class="metric-value" style="font-size: 2.2rem;">92%</div>
+                                        <div class="metric-label" style="font-size: 0.75rem;">Spreadsheets contain errors</div>
                                     </div>
                                     <div>
-                                        <div class="metric-value">4.2 Hrs</div>
-                                        <div class="metric-label">Lost per employee/month</div>
+                                        <div class="metric-value" style="font-size: 2.2rem;">4.2 Hrs</div>
+                                        <div class="metric-label" style="font-size: 0.75rem;">Lost per employee/month</div>
                                     </div>
                                 </div>
                             </div>
@@ -948,7 +958,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Existing Spreadsheet Workflow</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Analysis</span>
                     </div>
@@ -957,31 +967,31 @@
                         
                         <div class="diagram-container">
                             <div class="timeline-step" style="border-color: var(--accent-rose);">
-                                <div class="step-num" style="color: var(--accent-rose); background: rgba(244,63,94,0.1);">1</div>
+                                <div class="step-num" style="color: var(--accent-rose); background: rgba(248,113,113,0.15);">1</div>
                                 <div class="step-title">Data Typing</div>
                                 <div class="step-desc">Manual entry of hourly rates & details.</div>
                             </div>
                             <div class="flow-arrow-horizontal">➜</div>
                             <div class="timeline-step" style="border-color: var(--accent-rose);">
-                                <div class="step-num" style="color: var(--accent-rose); background: rgba(244,63,94,0.1);">2</div>
+                                <div class="step-num" style="color: var(--accent-rose); background: rgba(248,113,113,0.15);">2</div>
                                 <div class="step-title">Formula Copies</div>
                                 <div class="step-desc">Formulas are pasted across columns.</div>
                             </div>
                             <div class="flow-arrow-horizontal">➜</div>
                             <div class="timeline-step" style="border-color: var(--accent-rose);">
-                                <div class="step-num" style="color: var(--accent-rose); background: rgba(244,63,94,0.1);">3</div>
+                                <div class="step-num" style="color: var(--accent-rose); background: rgba(248,113,113,0.15);">3</div>
                                 <div class="step-title">Manual Updates</div>
                                 <div class="step-desc">Leaves adjusted on raw calculations.</div>
                             </div>
                             <div class="flow-arrow-horizontal">➜</div>
                             <div class="timeline-step" style="border-color: var(--accent-rose);">
-                                <div class="step-num" style="color: var(--accent-rose); background: rgba(244,63,94,0.1);">4</div>
+                                <div class="step-num" style="color: var(--accent-rose); background: rgba(248,113,113,0.15);">4</div>
                                 <div class="step-title">File Dispatch</div>
                                 <div class="step-desc">Dispersed monthly CSV/Text backups.</div>
                             </div>
                         </div>
 
-                        <div class="card" style="margin-top: 15px; padding: 12px 20px; border-color: rgba(244,63,94,0.2); background: rgba(244,63,94,0.02);">
+                        <div class="card" style="margin-top: 15px; padding: 12px 20px; border-color: rgba(248,113,113,0.25); background: rgba(248,113,113,0.02);">
                             <p style="text-align: center; color: var(--accent-rose); font-size: 0.85rem; font-weight: 500;">
                                 ⚠️ Vulnerability: Accidentally clearing a cell or hitting key combos instantly invalidates salaries without alerting HR.
                             </p>
@@ -997,7 +1007,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Proposed Solution: Automated System</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Analysis</span>
                     </div>
@@ -1012,7 +1022,6 @@
                             <div class="card">
                                 <div class="card-title" style="color: var(--accent-emerald);">
                                     <span>🛡️</span> Boundary Validation
-                                    
                                 </div>
                                 <p>Inputs are sanitized via central regular expression blocks, preventing negative wages or duplicate record collisions during CRUD operations.</p>
                             </div>
@@ -1034,7 +1043,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Core System Objectives</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Objectives</span>
                     </div>
@@ -1068,7 +1077,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Project Boundaries & Scope</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Scope</span>
                     </div>
@@ -1104,7 +1113,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Functional Requirements Spec</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Requirements</span>
                     </div>
@@ -1112,17 +1121,17 @@
                         <div class="grid-3">
                             <div class="card">
                                 <div class="card-title" style="color: var(--accent-blue);">CRUD Operations</div>
-                                <p style="margin-bottom: 10px; font-weight: 500;">Console Options 1-5:</p>
+                                <p style="margin-bottom: 10px; font-weight: 500; color: var(--text-primary);">Console Options 1-5:</p>
                                 <p>Create, read, search, update, and delete employee profiles locally. Generates ID collisions alerts immediately.</p>
                             </div>
                             <div class="card">
                                 <div class="card-title" style="color: var(--accent-emerald);">Wage Computation</div>
-                                <p style="margin-bottom: 10px; font-weight: 500;">Console Options 6, 9:</p>
+                                <p style="margin-bottom: 10px; font-weight: 500; color: var(--text-primary);">Console Options 6, 9:</p>
                                 <p>Processes complex payouts polymorphic to profile type, compiling allowance, tax brackets, and leave rates.</p>
                             </div>
                             <div class="card">
                                 <div class="card-title" style="color: var(--accent-indigo);">File Integration</div>
-                                <p style="margin-bottom: 10px; font-weight: 500;">Console Options 7-8:</p>
+                                <p style="margin-bottom: 10px; font-weight: 500; color: var(--text-primary);">Console Options 7-8:</p>
                                 <p>Loads bulk profiles from CSV text files. Exports employee payroll datasets as well as discrete payslips.</p>
                             </div>
                         </div>
@@ -1137,7 +1146,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Non-Functional Requirements (NFR)</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Requirements</span>
                     </div>
@@ -1167,7 +1176,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Core Technology Stack</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Technology</span>
                     </div>
@@ -1175,22 +1184,22 @@
                         <div class="grid-4">
                             <div class="card" style="text-align: center; border-bottom: 3px solid var(--accent-indigo);">
                                 <div style="font-size: 2rem; margin-bottom: 5px;">☕</div>
-                                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 5px;">Java 17</div>
+                                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 5px; color: var(--accent-indigo);">Java 17</div>
                                 <p style="font-size: 0.8rem;">Supports Switch expressions, yield options, and sealed abstractions.</p>
                             </div>
                             <div class="card" style="text-align: center; border-bottom: 3px solid var(--accent-blue);">
                                 <div style="font-size: 2rem; margin-bottom: 5px;">📦</div>
-                                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 5px;">HashMap</div>
+                                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 5px; color: var(--accent-blue);">HashMap</div>
                                 <p style="font-size: 0.8rem;">Enables efficient RAM indexing by keying unique worker IDs.</p>
                             </div>
                             <div class="card" style="text-align: center; border-bottom: 3px solid var(--accent-emerald);">
                                 <div style="font-size: 2rem; margin-bottom: 5px;">📁</div>
-                                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 5px;">Java NIO</div>
+                                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 5px; color: var(--accent-emerald);">Java NIO</div>
                                 <p style="font-size: 0.8rem;">Standardizes platform-independent relative directory structures.</p>
                             </div>
                             <div class="card" style="text-align: center; border-bottom: 3px solid var(--accent-gold);">
                                 <div style="font-size: 2rem; margin-bottom: 5px;">⚡</div>
-                                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 5px;">Buffered I/O</div>
+                                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 5px; color: var(--accent-gold);">Buffered I/O</div>
                                 <p style="font-size: 0.8rem;">Streamlines disk reads and writes via memory-buffered chunks.</p>
                             </div>
                         </div>
@@ -1205,7 +1214,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Waterfall SDLC Process Model</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Process</span>
                     </div>
@@ -1252,28 +1261,28 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">System Layered Architecture</span>
-                            <span class="member-badge badge-m1">Member 1</span>
+                            <span class="member-badge badge-m1">Shaik Mohammed Sameer</span>
                         </div>
                         <span class="slide-category">Architecture</span>
                     </div>
                     <div class="slide-body">
                         <div class="flow-diagram">
-                            <div class="flow-box highlight" style="width: 500px;">
+                            <div class="flow-box highlight" style="width: 500px; border: 1px solid var(--accent-blue);">
                                 <div style="font-weight: 700; color: var(--accent-blue);">Presentation Layer (Main.java)</div>
                                 <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">Handles interactive console menus and scanner CLI inputs.</p>
                             </div>
                             <div class="flow-arrow-vertical">↓</div>
-                            <div class="flow-box highlight" style="width: 500px;">
+                            <div class="flow-box highlight" style="width: 500px; border: 1px solid var(--accent-emerald);">
                                 <div style="font-weight: 700; color: var(--accent-emerald);">Service Layer (Employee, Payroll, File Services)</div>
                                 <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">Core business workflows, collections indexers, and file management.</p>
                             </div>
                             <div class="flow-arrow-vertical">↓</div>
-                            <div class="flow-box highlight" style="width: 500px;">
+                            <div class="flow-box highlight" style="width: 500px; border: 1px solid var(--accent-gold);">
                                 <div style="font-weight: 700; color: var(--accent-gold);">Utility Layer (PayrollCalculator, ValidationUtil)</div>
                                 <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">Formulas logic, boundary parsing constraints, name regex checks.</p>
                             </div>
                             <div class="flow-arrow-vertical">↓</div>
-                            <div class="flow-box highlight" style="width: 500px;">
+                            <div class="flow-box highlight" style="width: 500px; border: 1px solid var(--accent-indigo);">
                                 <div style="font-weight: 700; color: var(--accent-indigo);">Model Layer (Employee Hierarchy)</div>
                                 <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">Data entities: Regular, Contract, and Intern schemas.</p>
                             </div>
@@ -1289,7 +1298,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Physical Directory Structure</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">Design</span>
                     </div>
@@ -1326,7 +1335,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Package Responsibilities</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">Design</span>
                     </div>
@@ -1368,7 +1377,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">UML Class Diagram</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">UML Design</span>
                     </div>
@@ -1418,23 +1427,24 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">System Use Case Model</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">UML Design</span>
                     </div>
                     <div class="slide-body">
                         <div class="grid-2">
-                            <div class="card" style="text-align: center;">
-                                <div style="font-size: 3rem; margin-bottom: 5px;">👤</div>
-                                <div style="font-weight: 700; color: var(--accent-blue);">HR Operator (Actor)</div>
-                                <p style="margin-top: 10px;">The primary user of the console interface. Has full administration control over worker payroll files.</p>
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <div class="card" style="padding: 15px; border-left: 3px solid var(--accent-blue);">
+                                    <div class="card-title" style="font-size: 1.1rem; color: var(--accent-blue); margin-bottom: 5px;">Admin Actor Operations</div>
+                                    <p style="font-size: 0.8rem;">The HR Administrator manages files, input validations, bulk imports, updates, and exports.</p>
+                                </div>
+                                <div class="flow-box highlight" style="padding: 8px 12px; border-color: var(--accent-indigo); text-align: left; font-size: 0.8rem;">📥 Use Case: Bulk Import CSV Records</div>
+                                <div class="flow-box highlight" style="padding: 8px 12px; border-color: var(--accent-indigo); text-align: left; font-size: 0.8rem;">➕ Use Case: Create New Employee Profile</div>
+                                <div class="flow-box highlight" style="padding: 8px 12px; border-color: var(--accent-indigo); text-align: left; font-size: 0.8rem;">🔍 Use Case: Search & Update Records</div>
+                                <div class="flow-box highlight" style="padding: 8px 12px; border-color: var(--accent-indigo); text-align: left; font-size: 0.8rem;">📄 Use Case: Generate & Export Payslip File</div>
                             </div>
-                            
-                            <div style="display: flex; flex-direction: column; gap: 8px;">
-                                <div class="flow-box highlight" style="padding: 10px 15px;">📥 Use Case: Bulk Import CSV Records</div>
-                                <div class="flow-box highlight" style="padding: 10px 15px;">➕ Use Case: Create New Employee Profile</div>
-                                <div class="flow-box highlight" style="padding: 10px 15px;">🔍 Use Case: Search & Update Records</div>
-                                <div class="flow-box highlight" style="padding: 10px 15px;">📄 Use Case: Generate & Export Payslip File</div>
+                            <div style="text-align: center;">
+                                <img src="./payroll_crud_db.png" alt="Payroll CRUD Operations" style="max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
                             </div>
                         </div>
                     </div>
@@ -1448,7 +1458,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Sequence Diagram: Generate Payslip</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">UML Design</span>
                     </div>
@@ -1456,9 +1466,9 @@
                         <div class="sequence-diagram">
                             <div class="seq-lifelines">
                                 <div class="seq-actor">Admin</div>
-                                <div class="seq-actor" style="border-color: var(--accent-indigo); color: var(--accent-indigo);">Main Console</div>
-                                <div class="seq-actor" style="border-color: var(--accent-emerald); color: var(--accent-emerald);">EmployeeService</div>
-                                <div class="seq-actor" style="border-color: var(--accent-gold); color: var(--accent-gold);">PayrollService</div>
+                                <div class="seq-actor" style="border-color: var(--accent-indigo); color: var(--accent-indigo); background-color: rgba(79, 70, 229, 0.05);">Main Console</div>
+                                <div class="seq-actor" style="border-color: var(--accent-emerald); color: var(--accent-emerald); background-color: rgba(5, 150, 105, 0.05);">EmployeeService</div>
+                                <div class="seq-actor" style="border-color: var(--accent-gold); color: var(--accent-gold); background-color: rgba(180, 83, 9, 0.05);">PayrollService</div>
                             </div>
                             <div class="seq-msg">
                                 <span class="seq-msg-text">1. Input worker ID for Payslip</span>
@@ -1478,7 +1488,7 @@
                             </div>
                             <div class="seq-msg">
                                 <span class="seq-msg-text">5. Polymorphic call: calculateSalary()</span>
-                                <span class="seq-arrow">⚙️ Runtime Dispatch ➜</span>
+                                <span class="seq-arrow">⚙️ Dynamic Dispatch ➜</span>
                             </div>
                             <div class="seq-msg">
                                 <span class="seq-msg-text">6. Return formatted payslip layout</span>
@@ -1496,7 +1506,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Activity Flow: Add Employee</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">UML Design</span>
                     </div>
@@ -1513,12 +1523,12 @@
                             <div class="flow-arrow-vertical">↓</div>
                             
                             <div class="flow-row">
-                                <div class="flow-box" style="border-color: var(--accent-rose);">
+                                <div class="flow-box" style="border-color: var(--accent-rose); background-color: rgba(248,113,113,0.05);">
                                     <span style="color: var(--accent-rose); font-weight: bold;">Validation Error</span>
                                     <p style="font-size: 0.75rem; margin-top: 4px;">Throw Exception & return</p>
                                 </div>
-                                <div style="font-size: 1.5rem; color: var(--accent-indigo);">◀ ─── (Decision) ─── ▶</div>
-                                <div class="flow-box" style="border-color: var(--accent-emerald);">
+                                <div style="font-size: 1.3rem; color: var(--accent-indigo); font-weight: 500;">◀ ─── (Decision) ─── ▶</div>
+                                <div class="flow-box" style="border-color: var(--accent-emerald); background-color: rgba(52,211,153,0.05);">
                                     <span style="color: var(--accent-emerald); font-weight: bold;">Checks Pass</span>
                                     <p style="font-size: 0.75rem; margin-top: 4px;">Insert into RAM HashMap</p>
                                 </div>
@@ -1535,7 +1545,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">System Component Dependencies</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">UML Design</span>
                     </div>
@@ -1569,7 +1579,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Logical Package Dependencies</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">UML Design</span>
                     </div>
@@ -1583,7 +1593,7 @@
                                     <li><strong>No Circular Imports</strong>: Model and constants modules are isolated, ensuring clean compilations.</li>
                                 </ul>
                             </div>
-                            <div class="dir-tree" style="background-color: #0c101b;">
+                            <div class="dir-tree" style="background-color: #0f172a;">
                                 <div style="font-weight: bold; color: var(--accent-indigo); margin-bottom: 5px;">Package Import Paths:</div>
                                 <div>[Main CLI Root]</div>
                                 <div style="margin-left: 15px;">└── imports ➔ [service]</div>
@@ -1603,21 +1613,21 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">System Deployment Architecture</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">UML Design</span>
                     </div>
                     <div class="slide-body">
                         <div class="flow-diagram">
-                            <div class="flow-box highlight" style="width: 550px; border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
+                            <div class="flow-box highlight" style="width: 550px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border: 1px solid rgba(255,255,255,0.1);">
                                 <span style="font-weight: 700; color: var(--accent-blue);">🖥️ Target Node: Local Workstation OS</span>
                             </div>
-                            <div class="flow-box" style="width: 550px; border-radius: 0; border-top: none; background: rgba(255,255,255,0.01);">
+                            <div class="flow-box" style="width: 550px; border-radius: 0; border-top: none; background: #0f172a; border-left: 1px solid rgba(255,255,255,0.1); border-right: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1);">
                                 <span style="color: var(--accent-gold); font-weight: 600;">☕ Execution Sandbox: JVM (Java 17 Runtime)</span>
                                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">EPMS execution binary (compiled bytecode run loops)</p>
                             </div>
                             <div class="flow-arrow-vertical">↓ (nio disk mapping)</div>
-                            <div class="flow-box highlight" style="width: 450px;">
+                            <div class="flow-box highlight" style="width: 450px; border: 1px solid rgba(255,255,255,0.1);">
                                 <span>📄 Persistent Store: data/employees.txt</span>
                                 <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">UTF-8 CSV relative storage schema</p>
                             </div>
@@ -1633,7 +1643,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Employee Profile State Lifecycle</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">UML Design</span>
                     </div>
@@ -1670,7 +1680,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">System Data Flow (DFD Level 0 & 1)</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">UML Design</span>
                     </div>
@@ -1679,14 +1689,14 @@
                             <div class="card">
                                 <div class="card-title" style="color: var(--accent-blue);">Context Level 0 DFD</div>
                                 <p style="margin-bottom: 8px;">Direct input-output stream between actor boundaries:</p>
-                                <p style="font-size: 0.8rem; font-family: 'Fira Code', monospace; background: #050710; padding: 8px; border-radius: 6px;">
+                                <p style="font-size: 0.8rem; font-family: 'Fira Code', monospace; background: #0b0f19; padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05); color: #cbd5e1;">
                                     User CLI input ➔ [EPMS Console Engine] ➔ Persistent TXT file storage
                                 </p>
                             </div>
                             <div class="card">
                                 <div class="card-title" style="color: var(--accent-indigo);">Process Level 1 DFD</div>
                                 <p style="margin-bottom: 8px;">Detailed workflow tracking inside the system:</p>
-                                <p style="font-size: 0.8rem; font-family: 'Fira Code', monospace; background: #050710; padding: 8px; border-radius: 6px;">
+                                <p style="font-size: 0.8rem; font-family: 'Fira Code', monospace; background: #0b0f19; padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05); color: #cbd5e1;">
                                     Input ➔ ID Collision check ➔ Regex check ➔ HashMap store ➔ CSV Writer
                                 </p>
                             </div>
@@ -1702,7 +1712,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Payroll Calculation Flowchart</span>
-                            <span class="member-badge badge-m2">Member 2</span>
+                            <span class="member-badge badge-m2">K.P.N.R. Saketh</span>
                         </div>
                         <span class="slide-category">Processes</span>
                     </div>
@@ -1742,7 +1752,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Resilient File Import Flow</span>
-                            <span class="member-badge badge-m3">Member 3</span>
+                            <span class="member-badge badge-m3">Yenumula Aashish</span>
                         </div>
                         <span class="slide-category">Processes</span>
                     </div>
@@ -1759,12 +1769,12 @@
                             <div class="flow-arrow-vertical">↓</div>
                             
                             <div class="flow-row">
-                                <div class="flow-box" style="border-color: var(--accent-rose);">
+                                <div class="flow-box" style="border-color: var(--accent-rose); background-color: rgba(248,113,113,0.05);">
                                     <span style="color: var(--accent-rose); font-weight: bold;">Format Error / Exception</span>
                                     <p style="font-size: 0.75rem; margin-top: 3px;">Log anomaly, skip row, & process next line</p>
                                 </div>
-                                <div style="font-size: 1.2rem; color: var(--accent-indigo);">◀ ── (Resilience Check) ── ▶</div>
-                                <div class="flow-box" style="border-color: var(--accent-emerald);">
+                                <div style="font-size: 1.2rem; color: var(--accent-indigo); font-weight: 500;">◀ ── (Resilience Check) ── ▶</div>
+                                <div class="flow-box" style="border-color: var(--accent-emerald); background-color: rgba(52,211,153,0.05);">
                                     <span style="color: var(--accent-emerald); font-weight: bold;">Validation Pass</span>
                                     <p style="font-size: 0.75rem; margin-top: 3px;">Map entity to in-memory storage</p>
                                 </div>
@@ -1781,7 +1791,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Salary Computation Formulas</span>
-                            <span class="member-badge badge-m3">Member 3</span>
+                            <span class="member-badge badge-m3">Yenumula Aashish</span>
                         </div>
                         <span class="slide-category">Salary Logic</span>
                     </div>
@@ -1789,21 +1799,21 @@
                         <div class="grid-3">
                             <div class="card" style="border-top: 3px solid var(--member1-color);">
                                 <div class="card-title" style="color: var(--member1-color);">Regular Employee</div>
-                                <p style="font-family: 'Fira Code', monospace; font-size: 0.8rem; background: #05070f; padding: 8px; border-radius: 6px; margin-bottom: 10px;">
+                                <p style="font-family: 'Fira Code', monospace; font-size: 0.8rem; background: #0b0f19; border: 1px solid rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; margin-bottom: 10px; color: #cbd5e1;">
                                     Net = Base + Allowance(20%) - Tax(10%) - LeaveDeduction
                                 </p>
                                 <p style="font-size: 0.8rem; line-height: 1.4;">Leave Deduction formula: (Base / 30) * Leave Days</p>
                             </div>
                             <div class="card" style="border-top: 3px solid var(--member2-color);">
                                 <div class="card-title" style="color: var(--member2-color);">Contract Employee</div>
-                                <p style="font-family: 'Fira Code', monospace; font-size: 0.8rem; background: #05070f; padding: 8px; border-radius: 6px; margin-bottom: 10px;">
+                                <p style="font-family: 'Fira Code', monospace; font-size: 0.8rem; background: #0b0f19; border: 1px solid rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; margin-bottom: 10px; color: #cbd5e1;">
                                     Net = Base + Bonus(10%) - LeaveDeduction
                                 </p>
                                 <p style="font-size: 0.8rem; line-height: 1.4;">Contract employees are exempt from system payroll taxes.</p>
                             </div>
                             <div class="card" style="border-top: 3px solid var(--member3-color);">
                                 <div class="card-title" style="color: var(--member3-color);">Intern Trainee</div>
-                                <p style="font-family: 'Fira Code', monospace; font-size: 0.8rem; background: #05070f; padding: 8px; border-radius: 6px; margin-bottom: 10px;">
+                                <p style="font-family: 'Fira Code', monospace; font-size: 0.8rem; background: #0b0f19; border: 1px solid rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; margin-bottom: 10px; color: #cbd5e1;">
                                     Net = Fixed Stipend Base
                                 </p>
                                 <p style="font-size: 0.8rem; line-height: 1.4;">Flat payout. Exempt from taxes and leave deductions.</p>
@@ -1820,7 +1830,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">OOP Pillars Implementation</span>
-                            <span class="member-badge badge-m3">Member 3</span>
+                            <span class="member-badge badge-m3">Yenumula Aashish</span>
                         </div>
                         <span class="slide-category">OOP Logic</span>
                     </div>
@@ -1848,7 +1858,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">SOLID Design Compliance</span>
-                            <span class="member-badge badge-m3">Member 3</span>
+                            <span class="member-badge badge-m3">Yenumula Aashish</span>
                         </div>
                         <span class="slide-category">Design</span>
                     </div>
@@ -1886,7 +1896,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Modern Java 17 Features</span>
-                            <span class="member-badge badge-m3">Member 3</span>
+                            <span class="member-badge badge-m3">Yenumula Aashish</span>
                         </div>
                         <span class="slide-category">Technology</span>
                     </div>
@@ -1920,7 +1930,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Custom Exception Hierarchy</span>
-                            <span class="member-badge badge-m3">Member 3</span>
+                            <span class="member-badge badge-m3">Yenumula Aashish</span>
                         </div>
                         <span class="slide-category">Exceptions</span>
                     </div>
@@ -1937,7 +1947,7 @@
                                     <li>Prevents invalid leave days entries (&gt;30).</li>
                                 </ul>
                             </div>
-                            <div class="dir-tree" style="background-color: #0c101b; line-height: 1.4;">
+                            <div class="dir-tree" style="background-color: #0f172a; line-height: 1.4;">
                                 <div style="color: var(--accent-rose); font-weight: bold; margin-bottom: 5px;">java.lang.Exception</div>
                                 <div style="margin-left: 15px;">├── DuplicateEmployeeException</div>
                                 <div style="margin-left: 15px;">├── EmployeeNotFoundException</div>
@@ -1956,7 +1966,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">Collections & Complexity Analysis</span>
-                            <span class="member-badge badge-m3">Member 3</span>
+                            <span class="member-badge badge-m3">Yenumula Aashish</span>
                         </div>
                         <span class="slide-category">Algorithms</span>
                     </div>
@@ -1973,17 +1983,17 @@
                                 <tr>
                                     <td><strong>Search Profiles</strong></td>
                                     <td>HashMap key lookup matching</td>
-                                    <td><code style="background-color: rgba(16,185,129,0.15); color: var(--accent-emerald); font-weight: bold;">O(1) Constant</code></td>
+                                    <td><code style="background-color: rgba(52,211,153,0.1); color: var(--accent-emerald); font-weight: bold; border: 1px solid rgba(52,211,153,0.25);">O(1) Constant</code></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Create / Update</strong></td>
                                     <td>HashMap value insertion</td>
-                                    <td><code style="background-color: rgba(16,185,129,0.15); color: var(--accent-emerald); font-weight: bold;">O(1) Constant</code></td>
+                                    <td><code style="background-color: rgba(52,211,153,0.1); color: var(--accent-emerald); font-weight: bold; border: 1px solid rgba(52,211,153,0.25);">O(1) Constant</code></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Sort Profiles</strong></td>
                                     <td>Array element list sorting</td>
-                                    <td><code style="background-color: rgba(245,158,11,0.15); color: var(--accent-gold); font-weight: bold;">O(N log N) Logarithmic</code></td>
+                                    <td><code style="background-color: rgba(245,158,11,0.1); color: var(--accent-gold); font-weight: bold; border: 1px solid rgba(245,158,11,0.25);">O(N log N) Logarithmic</code></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1998,7 +2008,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">System Verification & Testing Matrix</span>
-                            <span class="member-badge badge-m3">Member 3</span>
+                            <span class="member-badge badge-m3">Yenumula Aashish</span>
                         </div>
                         <span class="slide-category">Testing</span>
                     </div>
@@ -2037,8 +2047,8 @@
 
                 <!-- SLIDE 33: Live Demonstration -->
                 <div class="slide title-slide">
-                    <div class="member-badge badge-m3" style="margin-bottom: 10px;">Member 3</div>
-                    <div class="title-banner">System Demonstration</div>
+                    <div class="member-badge badge-m3" style="margin-bottom: 10px;">Yenumula Aashish</div>
+                    <div class="title-banner" style="background: linear-gradient(135deg, #ffffff 40%, var(--accent-gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">System Demonstration</div>
                     <div class="subtitle">Live Console Execution Walkthrough</div>
                     
                     <div class="grid-3" style="max-width: 900px; margin-top: 10px;">
@@ -2066,7 +2076,7 @@
                     <div class="slide-header">
                         <div class="slide-title-wrapper">
                             <span class="slide-title">System Roadmap & Enhancements</span>
-                            <span class="member-badge badge-m3">Member 3</span>
+                            <span class="member-badge badge-m3">Yenumula Aashish</span>
                         </div>
                         <span class="slide-category">Roadmap</span>
                     </div>
@@ -2093,8 +2103,10 @@
 
                 <!-- SLIDE 35: Q/A & Conclusion -->
                 <div class="slide title-slide">
-                    <div class="member-badge badge-m3" style="margin-bottom: 10px;">Yenumula Aashish</div>
-                    <div class="title-banner">Thank You!</div>
+                    <div style="margin-bottom: 15px;">
+                        <img src="./image.png" alt="KL University Logo" style="height: 80px; object-fit: contain; filter: drop-shadow(0px 3px 6px rgba(255,255,255,0.05));">
+                    </div>
+                    <div class="title-banner" style="background: linear-gradient(135deg, #ffffff 40%, var(--accent-gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Thank You!</div>
                     <div class="subtitle">Questions & Answers Session</div>
                     <p style="color: var(--text-secondary); max-width: 600px; margin-top: 10px; font-size: 1rem;">
                         We open the floor to the evaluation panel for questions regarding OOP design patterns, complexity analysis, or file structure choices.
@@ -2122,7 +2134,7 @@
 
             </div>
 
-            <!-- UI Navigation Controls -->
+            <!-- Floating UI Navigation Controls -->
             <div class="controls-bar">
                 <div class="left-controls">
                     <button class="nav-btn" id="prevBtn" onclick="prevSlide()" disabled>
@@ -2141,6 +2153,7 @@
                 </div>
 
                 <div class="right-controls">
+                    <button class="nav-btn" onclick="toggleFullscreen()">🖥️ Fullscreen</button>
                     <button class="nav-btn toggle-notes-btn" onclick="toggleNotes()">
                         💡 Presenter Notes (N)
                     </button>
@@ -2149,14 +2162,14 @@
         </div>
     </div>
 
-    <!-- Presenter Notes Drawer -->
+    <!-- Floating Presenter Notes Drawer -->
     <div class="notes-drawer" id="notesDrawer">
         <div class="notes-grid">
             <div class="notes-sidebar">
                 <div class="notes-title" style="color: var(--accent-blue);">Presenter Info</div>
-                <div id="presenterInfo" style="font-weight: 600; color: #fff;">Member 1</div>
+                <div id="presenterInfo" style="font-weight: 600; color: var(--accent-indigo);">Shaik Mohammed Sameer</div>
                 <div class="notes-title" style="color: var(--accent-blue); margin-top: 15px;">Active Code Files</div>
-                <div id="codeFiles" style="font-family: 'Fira Code', monospace; color: #d1d5db; font-size: 0.8rem;">Main.java</div>
+                <div id="codeFiles" style="font-family: 'Fira Code', monospace; color: var(--text-secondary); font-size: 0.8rem;">Main.java</div>
             </div>
             <div>
                 <div class="notes-title">Presentation Script & Q&A Tips</div>
@@ -2461,6 +2474,21 @@
             }
         }
 
+        // Add auto-hide controls bar behavior after 3.5 seconds of inactivity
+        let controlsTimeout;
+        const controls = document.querySelector('.controls-bar');
+        document.addEventListener('mousemove', () => {
+            controls.style.opacity = '1';
+            controls.style.pointerEvents = 'auto';
+            clearTimeout(controlsTimeout);
+            controlsTimeout = setTimeout(() => {
+                if (!notesDrawer.classList.contains('open')) {
+                    controls.style.opacity = '0';
+                    controls.style.pointerEvents = 'none';
+                }
+            }, 3500);
+        });
+
         function jumpToSlide(idx) {
             currentSlide = parseInt(idx);
             updateSlideUI();
@@ -2468,6 +2496,20 @@
 
         function toggleNotes() {
             notesDrawer.classList.toggle('open');
+            if (notesDrawer.classList.contains('open')) {
+                controls.style.opacity = '1';
+                controls.style.pointerEvents = 'auto';
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    alert(`Error enabling full-screen mode: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
         }
 
         // Add keyboard control listeners
